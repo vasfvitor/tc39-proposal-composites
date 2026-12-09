@@ -65,5 +65,13 @@ export function install(global: Record<string, any>) {
             }
             return apply(originalRegister, this, [target, heldValue, unregisterToken]);
         };
+        FinalizationRegistry.prototype.unregister = function unregister(unregisterToken) {
+            // Validate receiver is a FinalizationRegistry before inspecting arguments
+            apply(originalUnregister, this, unRegisterTokenArg);
+            if (isComposite(unregisterToken)) {
+                throw new TypeError("Invalid value used in finalization registry");
+            }
+            return apply(originalUnregister, this, [unregisterToken]);
+        };
     }
 }

@@ -60,6 +60,10 @@ await test("install", () => {
                 () => registry.register({}, "held", c1),
                 /Invalid value used in finalization registry/,
             );
+            assert.throws(
+                () => registry.unregister(c1),
+                /Invalid value used in finalization registry/,
+            );
         }
     `,
         ctx,
