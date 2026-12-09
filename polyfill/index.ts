@@ -29,6 +29,17 @@ export function install(global: Record<string, any>) {
                 return apply(originalGetOrInsert, this, [key, value]);
             };
         }
+        const originalGetOrInsertComputed = WeakMap.prototype.getOrInsertComputed;
+        if (originalGetOrInsertComputed) {
+            WeakMap.prototype.getOrInsertComputed = function getOrInsertComputed(key, callback) {
+                // Validate receiver is a WeakMap before inspecting arguments
+                apply(originalHas, this, EMPTY);
+                if (isComposite(key)) {
+                    throw new TypeError("Invalid value used as weak map key");
+                }
+                return apply(originalGetOrInsertComputed, this, [key, callback]);
+            };
+        }
     }
 
     const WeakSet = global.WeakSet as WeakSetConstructor;
