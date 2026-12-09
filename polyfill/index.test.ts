@@ -36,6 +36,12 @@ await test("install", () => {
             () => wm.set(c1, 1),
             /Invalid value used as weak map key/,
         );
+        if (typeof wm.getOrInsert === "function") {
+            assert.throws(
+                () => wm.getOrInsert(c1, 1),
+                /Invalid value used as weak map key/,
+            );
+        }
 
         const ws = new WeakSet();
         assert.throws(

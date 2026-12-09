@@ -18,6 +18,17 @@ export function install(global: Record<string, any>) {
             }
             return apply(originalSet, this, [key, value]);
         };
+        const originalGetOrInsert = WeakMap.prototype.getOrInsert;
+        if (originalGetOrInsert) {
+            WeakMap.prototype.getOrInsert = function getOrInsert(key, value) {
+                // Validate receiver is a WeakMap before inspecting arguments
+                apply(originalHas, this, EMPTY);
+                if (isComposite(key)) {
+                    throw new TypeError("Invalid value used as weak map key");
+                }
+                return apply(originalGetOrInsert, this, [key, value]);
+            };
+        }
     }
 
     const WeakSet = global.WeakSet as WeakSetConstructor;
